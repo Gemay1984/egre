@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación: Encuentro de Egresados IE Los Quindos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(250, 204, 21, 0.2), 0 4px 6px -2px rgba(250, 204, 21, 0.1);
+        }
+        .modal-backdrop {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-content {
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.3s ease-in-out;
+        }
+        .invisible {
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4">
+
+    <!-- Entry Modal to handle audio autoplay -->
+    <div id="entry-modal" class="fixed inset-0 bg-gray-900 z-[100] flex flex-col items-center justify-center text-center p-4 transition-opacity duration-500 ease-in-out">
+        <h2 class="text-4xl font-bold text-yellow-400 mb-4">Encuentro de Egresados</h2>
+        <p class="text-lg text-gray-300 mb-8">Una invitación para revivir los mejores momentos.</p>
+        <button id="enter-button" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-3 px-8 rounded-lg transition-transform transform hover:scale-105 shadow-lg">
+            Ver Invitación
+        </button>
+    </div>
+
+
+    <audio id="background-audio" loop>
+        <source src="https://audio.jukehost.co.uk/kYW6erOigAJhi3ov2ZEjpqBPc66jeXql.MP3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <div class="bg-gray-800 border border-yellow-500/30 rounded-2xl max-w-lg w-full text-center card-shadow overflow-hidden opacity-0 invisible transition-opacity duration-700 ease-in-out">
+        
+        <!-- Image Banner -->
+        <img src="https://i.postimg.cc/T27snKDY/Chat-GPT-Image-18-oct-2025-01-32-14-p-m.png" class="w-full h-auto" alt="Banner del Encuentro de Egresados">
+        <!-- End Image Banner -->
+
+        <div class="p-8 -mt-2">
+            <h1 class="text-3xl md:text-4xl font-bold text-yellow-400">ENCUENTRO DE EGRESADOS</h1>
+            <h2 class="text-xl md:text-2xl mt-2 text-gray-300">Institución Educativa Los Quindos</h2>
+            
+            <div class="my-8 border-t border-gray-700"></div>
+
+            <div class="space-y-4 text-left text-lg">
+                <div class="flex items-start">
+                    <svg class="w-6 h-6 mr-3 mt-1 text-yellow-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <p><strong class="font-semibold">Fecha:</strong> 14 de Noviembre de 2025</p>
+                </div>
+                <div class="flex items-start">
+                     <svg class="w-6 h-6 mr-3 mt-1 text-yellow-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <p><strong class="font-semibold">Hora:</strong> 4:00 PM a 9:00 PM</p>
+                </div>
+                <div class="flex items-start">
+                    <svg class="w-6 h-6 mr-3 mt-1 text-yellow-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <p><strong class="font-semibold">Lugar:</strong> QUINDOS</p>
+                </div>
+            </div>
+
+            <div class="my-6" id="countdown-container">
+                <div class="grid grid-cols-4 gap-2 text-center">
+                    <div>
+                        <div id="days" class="text-3xl font-bold text-yellow-400">00</div>
+                        <div class="text-xs text-gray-400">Días</div>
+                    </div>
+                    <div>
+                        <div id="hours" class="text-3xl font-bold text-yellow-400">00</div>
+                        <div class="text-xs text-gray-400">Horas</div>
+                    </div>
+                    <div>
+                        <div id="minutes" class="text-3xl font-bold text-yellow-400">00</div>
+                        <div class="text-xs text-gray-400">Minutos</div>
+                    </div>
+                    <div>
+                        <div id="seconds" class="text-3xl font-bold text-yellow-400">00</div>
+                        <div class="text-xs text-gray-400">Segundos</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="my-8 text-gray-300 italic text-lg px-4">
+                <p>"Vuelve a conectarte con tus raíces, revive momentos inolvidables y sé parte del futuro de nuestra institución. ¡Tu presencia es nuestro mayor regalo!"</p>
+            </div>
+            
+            <div class="bg-yellow-900/30 text-yellow-200 p-4 rounded-lg border border-yellow-500/30">
+                <p class="text-lg">Participa en nuestro <strong>Bingo Pro-Bono</strong> para el cerramiento de la cancha en la sede Quindos.</p>
+                <p class="mt-1 text-sm">¡Tu aporte es fundamental!</p>
+            </div>
+            <p class="text-3xl font-bold mt-4">Aporte: $20.000</p>
+
+            <div class="mt-8 flex flex-col gap-4">
+                <button id="openModalBtn" class="w-full bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-4 px-4 rounded-lg transition-transform transform hover:scale-105 shadow-lg flex items-center justify-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Confirmar Asistencia
+                </button>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                     <a href="https://www.google.com/maps/search/?api=1&query=4.523303,-75.704196" target="_blank" class="w-full bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13v-6m0-6V7m0 6h6m-6 0L3 5m6 6l6-4m6 6l-6-4m6 4v5.382a1 1 0 01-.553.894L15 20m0-13v6m0 0h-6"></path></svg>
+                        Ver Coordenadas
+                    </a>
+                    <a href="https://www.google.com/calendar/render?action=TEMPLATE&text=Encuentro+de+Egresados+IE+Los+Quindos&dates=20251114T210000Z/20251115T020000Z&details=¡No+te+pierdas+el+gran+encuentro+de+egresados!+Bingo+pro-bono+y+mucho+más.&location=Sede+Policarpa,+Armenia,+Quindío" target="_blank" class="w-full bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2">
+                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        AGREGAR AL CALENDARIO
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Image -->
+        <div class="pt-8">
+            <img src="https://i.postimg.cc/VN6nHMHm/Imagen1.jpg" class="w-full" alt="Pie de página Institución Educativa Los Quindos">
+        </div>
+
+    </div>
+
+    <!-- Modal para el Formulario -->
+    <div id="formModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50 hidden modal-backdrop opacity-0">
+        <div class="bg-gray-800 rounded-2xl w-full max-w-2xl h-[90vh] flex flex-col border border-yellow-500/30 modal-content opacity-0 transform scale-95">
+            <div class="flex justify-end p-2">
+                <button id="closeModalBtn" class="text-gray-400 hover:text-white text-3xl leading-none">&times;</button>
+            </div>
+            <div class="flex-grow">
+                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdbd5qsobrZAos1O1JiipgnpYPAr589ApUNZryrGJN9ifGouQ/viewform?embedded=true" width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Control Button -->
+    <button id="audio-control" class="fixed bottom-4 right-4 bg-yellow-500 hover:bg-yellow-600 text-gray-900 rounded-full w-14 h-14 flex items-center justify-center shadow-lg z-50 opacity-0 invisible transition-opacity duration-700 ease-in-out">
+        <svg id="speaker-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+        <svg id="mute-icon" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" clip-rule="evenodd"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path></svg>
+    </button>
+
+    <script>
+        const openModalBtn = document.getElementById('openModalBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modal = document.getElementById('formModal');
+        const modalContent = modal.querySelector('.modal-content');
+
+        function showModal() {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('opacity-0', 'scale-95');
+            }, 10);
+        }
+
+        function hideModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        openModalBtn.addEventListener('click', showModal);
+        closeModalBtn.addEventListener('click', hideModal);
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                hideModal();
+            }
+        });
+
+        // --- Lógica de la Cuenta Regresiva ---
+        const countdownDate = new Date("November 14, 2025 16:00:00").getTime();
+
+        const countdownFunction = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? '0' + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? '0' + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                document.getElementById("countdown-container").innerHTML = "<div class='text-lg font-bold text-yellow-400'>¡El evento ha comenzado!</div>";
+            }
+        }, 1000);
+
+        // --- Lógica del Audio ---
+        const audio = document.getElementById('background-audio');
+        const audioControl = document.getElementById('audio-control');
+        const speakerIcon = document.getElementById('speaker-icon');
+        const muteIcon = document.getElementById('mute-icon');
+        const mainContent = document.querySelector('.card-shadow');
+        const entryModal = document.getElementById('entry-modal');
+        const enterButton = document.getElementById('enter-button');
+
+
+        enterButton.addEventListener('click', () => {
+            // Play the audio
+            audio.play().catch(e => console.error("Error al reproducir audio:", e));
+            
+            // Hide the entry modal
+            entryModal.classList.add('opacity-0');
+            setTimeout(() => {
+                entryModal.style.display = 'none';
+            }, 500);
+
+            // Show the main content and audio button
+            mainContent.classList.remove('opacity-0', 'invisible');
+            audioControl.classList.remove('opacity-0', 'invisible');
+        });
+
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        }
+
+        function updateIcon() {
+            if (audio.paused) {
+                speakerIcon.classList.add('hidden');
+                muteIcon.classList.remove('hidden');
+            } else {
+                speakerIcon.classList.remove('hidden');
+                muteIcon.classList.add('hidden');
+            }
+        }
+        
+        audioControl.addEventListener('click', toggleAudio);
+        audio.addEventListener('play', updateIcon);
+        audio.addEventListener('pause', updateIcon);
+        
+        updateIcon();
+
+    </script>
+</body>
+</html>
+
